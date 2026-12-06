@@ -13,14 +13,11 @@ Point `gpuranked-bench` at any OpenAI-compatible local or cloud inference endpoi
 ```bash
 uvx --from "git+https://github.com/GPURanked/recipes#subdirectory=harness" \
   gpuranked-bench \
-  --base-url http://127.0.0.1:8000/v1 \
+  --url http://127.0.0.1:8000/v1 \
   --model Qwen/Qwen4-35B-A3B \
-  --gpu "RTX 5090 32GB" \
-  --engine vLLM \
-  --quant FP8 \
-  --author your-github-handle \
   --out public/receipts/my-run/receipt.json \
-  --emit-yaml recipes/rtx5090/rtx5090-qwen4-35b-a3b-vllm-fp8.yaml
+  --emit-yaml recipes/rtx5090/my-run.yaml \
+  --recipe-meta metadata.json
 ```
 
 What `gpuranked-bench` captures automatically:
