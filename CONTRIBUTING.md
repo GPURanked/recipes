@@ -9,14 +9,11 @@ Start your inference server (`vLLM`, `SGLang`, `llama.cpp`, `mlx-lm`, `Basalt`, 
 ```bash
 uvx --from "git+https://github.com/GPURanked/recipes#subdirectory=harness" \
   gpuranked-bench \
-  --base-url http://127.0.0.1:8000/v1 \
-  --model <org/model-name> \
-  --gpu "<GPU Name + VRAM>" \
-  --engine <Engine> \
-  --quant <Quant> \
-  --author <your-github-handle> \
-  --out public/receipts/<slug>/receipt.json \
-  --emit-yaml recipes/<gpu-folder>/<slug>.yaml
+  --url http://127.0.0.1:8000/v1 \
+  --model Qwen/Qwen4-35B-A3B \
+  --out public/receipts/my-run/receipt.json \
+  --emit-yaml recipes/rtx5090/my-run.yaml \
+  --recipe-meta metadata.json
 ```
 
 ## 2. Quality Tiers (Be Honest!)
