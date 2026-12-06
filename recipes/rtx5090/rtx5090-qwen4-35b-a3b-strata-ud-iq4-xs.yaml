@@ -1,0 +1,78 @@
+schemaVersion: "1.0"
+id: rtx5090-qwen4-35b-a3b-strata-ud-iq4-xs
+slug: rtx5090-qwen4-35b-a3b-strata-ud-iq4-xs
+title: "Qwen4-35B-A3B UD-IQ4_XS · Strata CUDA 13.0 (Quality Caveat)"
+shortName: "Strata GGUF UD-IQ4_XS (CU13)"
+verifiedDate: "2026-12-03"
+verificationLevel: lab_verified
+runnerNode: nfra-a1
+mode: bare_metal
+
+gpuClass: "RTX 5090 32GB"
+gpuPriceKey: "RTX 5090"
+gpuSpec: "1× NVIDIA RTX 5090 · 32,607 MiB GDDR7 · sm_120a"
+gpuBandwidthGbS: 1792
+powerBadge: "575W STOCK"
+powerLimitW: 575
+clocks: "Stock (0 MHz OC)"
+driver: "580.178.04"
+cuda: "13.0.88 (isolated)"
+
+modelFamily: "Qwen4-35B-A3B"
+modelSlug: "qwen4-35b-a3b"
+modelRepo: "unsloth/Qwen4-35B-A3B-GGUF"
+modelFile: "UD-IQ4_XS (19.0 GiB trunk + 10.73 GiB PLE)"
+quant: "GGUF UD-IQ4_XS"
+kvCache: "int8 (256K ctx + CPU vision)"
+maxContext: "256K"
+
+engine: "Strata"
+engineVersion: "alesha-pro/Strata qwen4-opt (a8f45982b)"
+speculative: "Native MTP Q4_0 (SPEC_COST=1 + GRAPH_PRIO + FUSE_WAIT)"
+
+author: "blackwell-builder-lab"
+authorGithub: "blackwell-builder-lab"
+authorNote: "Direct port of 24 GB 3090 README quant — shows why quality-gating catches real tail failures"
+
+qualityTier: L2_CAVEAT
+qualityLabel: "L2 · 24/25 CAVEAT"
+qualitySummary: "Scored 24/25 (96%) on strict JSON extraction: triggered a live HTTP 502 structured_output_failed (finish_reason=length) on thesis_json_check."
+qualityCaveat: "Use UD-IQ4_NL instead on 32 GB RTX 5090: faster prefill (+12.4%), faster code median, and 25/25 strict JSON pass."
+
+metrics:
+  c1DecodeTokS: 482.7
+  c1ProseTokS: 434.8
+  c1CodeTokS: 482.7
+  c1PeakTokS: 549.4
+  c4AggDecodeTokS: 464.09
+  c8AggDecodeTokS: 486.02
+  ttft8kMs: 1190
+  prefill8kTokS: 6902.5
+  prefill32kTokS: 6906.0
+  prefill128kTokS: 6780.3
+  peakVramMib: 24475
+  meanPowerW: 404.2
+  peakPowerW: 517.4
+  tokSPerWattC8: 1.2
+  tokSPerWattC1: 1.15
+
+launchCommand: |
+  sudo -n prlimit --pid=$$ --memlock=unlimited 2>/dev/null || true
+  STRATA_PLE_BATCH=1 STRATA_SPEC_COST=1 STRATA_GRAPH_PRIO=1 STRATA_FUSE_WAIT=1 \
+  ./strata-cu13/bin/strata-server \
+    --model ./models/Qwen4-35B-A3B-UD-IQ4_XS.gguf \
+    --ctx-size 262144 --kv-type int8 \
+    --batch 8 --conversation-cache-mib 0 \
+    --spec 6 --spec-min-p 0.30 --batch-mtp
+
+keyFlags:
+  "STRATA_GRAPH_PRIO": "1"
+  "STRATA_FUSE_WAIT": "1"
+  "Quality Gate Flag": "1/25 HTTP 502 structured_output_failed (excluded from L0/L1 default crown)"
+
+engineeringNotes:
+  - "Hit 549.4 tok/s single-run code peak, but IQ4_XS lookup tables ran 12.4% slower in prefill than UD-IQ4_NL and dropped 1/25 strict JSON extraction tasks."
+  - "Textbook example of why GPURanked enforces mandatory quality gating rather than sorting blindly by peak tok/s screenshots."
+
+receipts:
+  - { label: "results_UD-IQ4_XS_cu13.json", href: "/receipts/01-strata-qwen4-5090/results_UD-IQ4_XS_cu13.json", kind: "json" }

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gpuranked-bench"
+version = "1.0.0"
+description = "Reproducible GPU inference throughput measurements and a public quality gate"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+gpuranked-bench = "gpuranked_bench.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["gpuranked_bench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.uv]
+cache-keys = [{file = "pyproject.toml"}, {file = "gpuranked_bench/*.py"}]

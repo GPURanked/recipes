@@ -1,0 +1,35 @@
+{
+  "prose": {
+    "prompt_tokens": 63,
+    "completion_tokens": 384,
+    "ttft_s": 0.1848,
+    "wall_s": 9.1014,
+    "prefill_tok_s": 340.85,
+    "decode_tok_s": 42.95
+  },
+  "code": {
+    "prompt_tokens": 51,
+    "completion_tokens": 384,
+    "ttft_s": 0.0662,
+    "wall_s": 9.0066,
+    "prefill_tok_s": 770.77,
+    "decode_tok_s": 42.84
+  },
+  "prefill_2048": {
+    "prompt_tokens": 1996,
+    "completion_tokens": 16,
+    "ttft_s": 0.2768,
+    "wall_s": 0.6069,
+    "prefill_tok_s": 7210.43,
+    "decode_tok_s": 45.44
+  },
+  "prefill_8192": {
+    "prompt_tokens": 7865,
+    "completion_tokens": 16,
+    "ttft_s": 1.1258,
+    "wall_s": 1.4606,
+    "prefill_tok_s": 6986.14,
+    "decode_tok_s": 44.81
+  },
+  "nvidia_smi_snapshot": "31311, 32607, 518.25, 68"
+}

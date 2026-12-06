@@ -1,0 +1,393 @@
+{
+  "timestamp": "2026-12-04T22:12:57.051137+00:00",
+  "host": "rtx5090-sm120-host",
+  "engine": "abba450_B2_opt",
+  "model": "RadixArk--Qwen4-35B-A3B-NVFP4",
+  "quant": "nvfp4",
+  "card": "rtx5090",
+  "drafter": "dflash2",
+  "clocks": "stock",
+  "temperature": 0.0,
+  "peak_vram_mib": 23935,
+  "theoretical_plain_ceiling_tok_s": null,
+  "cells": [
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 1,
+      "median_prompt_tokens": 8252,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.732,
+      "median_stream_tok_s": 497.64,
+      "median_agg_tok_s": 323.37,
+      "median_agg_decode_tok_s": 497.64,
+      "median_ttft_s": 0.428,
+      "median_prefill_tok_s": 19270.4,
+      "valid": true,
+      "ceiling_pct": null,
+      "reps": {
+        "agg_tok_s": [
+          323.37,
+          322.63,
+          329.76
+        ],
+        "agg_decode_tok_s": [
+          497.64,
+          491.91,
+          508.96
+        ],
+        "stream_tok_s": [
+          497.64,
+          491.91,
+          508.96
+        ],
+        "ttft_s": [
+          0.4325,
+          0.428,
+          0.4282
+        ],
+        "prefill_tok_s": [
+          19078.4,
+          19279.4,
+          19270.4
+        ]
+      }
+    },
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 4,
+      "median_prompt_tokens": 8252,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.732,
+      "median_stream_tok_s": 249.53,
+      "median_agg_tok_s": 482.01,
+      "median_agg_decode_tok_s": 552.72,
+      "median_ttft_s": 1.696,
+      "median_prefill_tok_s": 4866.5,
+      "valid": true,
+      "ceiling_pct": null,
+      "reps": {
+        "agg_tok_s": [
+          482.01,
+          484.67,
+          478.87
+        ],
+        "agg_decode_tok_s": [
+          552.72,
+          995.0,
+          548.11
+        ],
+        "stream_tok_s": [
+          208.0,
+          253.29,
+          249.53
+        ],
+        "ttft_s": [
+          1.2917,
+          1.6957,
+          1.7022
+        ],
+        "prefill_tok_s": [
+          7174.9,
+          4866.5,
+          4847.9
+        ]
+      }
+    },
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 8,
+      "median_prompt_tokens": 8252,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.732,
+      "median_stream_tok_s": 156.38,
+      "median_agg_tok_s": 537.09,
+      "median_agg_decode_tok_s": 577.39,
+      "median_ttft_s": 3.409,
+      "median_prefill_tok_s": 2420.8,
+      "valid": true,
+      "ceiling_pct": null,
+      "reps": {
+        "agg_tok_s": [
+          537.09,
+          535.1,
+          537.29
+        ],
+        "agg_decode_tok_s": [
+          1247.19,
+          575.05,
+          577.39
+        ],
+        "stream_tok_s": [
+          156.38,
+          155.81,
+          156.86
+        ],
+        "ttft_s": [
+          3.4025,
+          3.4161,
+          3.4088
+        ],
+        "prefill_tok_s": [
+          2425.3,
+          2415.6,
+          2420.8
+        ]
+      }
+    },
+    {
+      "ctx": 8192,
+      "workload": "prose",
+      "concurrency": 1,
+      "median_prompt_tokens": 8242,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.61,
+      "median_stream_tok_s": 503.73,
+      "median_agg_tok_s": 325.95,
+      "median_agg_decode_tok_s": 503.73,
+      "median_ttft_s": 0.431,
+      "median_prefill_tok_s": 19106.0,
+      "valid": true,
+      "ceiling_pct": null,
+      "reps": {
+        "agg_tok_s": [
+          325.95,
+          318.72,
+          334.36
+        ],
+        "agg_decode_tok_s": [
+          503.73,
+          484.82,
+          522.0
+        ],
+        "stream_tok_s": [
+          503.73,
+          484.82,
+          522.0
+        ],
+        "ttft_s": [
+          0.4342,
+          0.4314,
+          0.4312
+        ],
+        "prefill_tok_s": [
+          18982.4,
+          19106.0,
+          19112.2
+        ]
+      }
+    },
+    {
+      "ctx": 8192,
+      "workload": "prose",
+      "concurrency": 4,
+      "median_prompt_tokens": 8242,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.61,
+      "median_stream_tok_s": 245.13,
+      "median_agg_tok_s": 478.86,
+      "median_agg_decode_tok_s": 548.34,
+      "median_ttft_s": 1.714,
+      "median_prefill_tok_s": 4809.1,
+      "valid": true,
+      "ceiling_pct": null,
+      "reps": {
+        "agg_tok_s": [
+          488.27,
+          476.52,
+          478.86
+        ],
+        "agg_decode_tok_s": [
+          1019.15,
+          545.07,
+          548.34
+        ],
+        "stream_tok_s": [
+          260.53,
+          245.13,
+          227.6
+        ],
+        "ttft_s": [
+          1.7138,
+          1.7141,
+          1.5075
+        ],
+        "prefill_tok_s": [
+          4809.1,
+          4808.3,
+          5580.8
+        ]
+      }
+    },
+    {
+      "ctx": 8192,
+      "workload": "prose",
+      "concurrency": 8,
+      "median_prompt_tokens": 8242,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.61,
+      "median_stream_tok_s": 153.0,
+      "median_agg_tok_s": 529.67,
+      "median_agg_decode_tok_s": 569.13,
+      "median_ttft_s": 3.429,
+      "median_prefill_tok_s": 2403.5,
+      "valid": true,
+      "ceiling_pct": null,
+      "reps": {
+        "agg_tok_s": [
+          531.51,
+          529.67,
+          528.02
+        ],
+        "agg_decode_tok_s": [
+          571.23,
+          569.13,
+          567.22
+        ],
+        "stream_tok_s": [
+          154.12,
+          153.0,
+          151.94
+        ],
+        "ttft_s": [
+          3.4277,
+          3.4292,
+          3.4309
+        ],
+        "prefill_tok_s": [
+          2404.5,
+          2403.5,
+          2402.3
+        ]
+      }
+    },
+    {
+      "ctx": 8192,
+      "workload": "structured",
+      "concurrency": 1,
+      "median_prompt_tokens": 8209,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.208,
+      "median_stream_tok_s": 527.52,
+      "median_agg_tok_s": 336.85,
+      "median_agg_decode_tok_s": 527.52,
+      "median_ttft_s": 0.431,
+      "median_prefill_tok_s": 19039.6,
+      "valid": true,
+      "ceiling_pct": null,
+      "reps": {
+        "agg_tok_s": [
+          322.94,
+          336.85,
+          338.13
+        ],
+        "agg_decode_tok_s": [
+          496.81,
+          527.52,
+          531.33
+        ],
+        "stream_tok_s": [
+          496.81,
+          527.52,
+          531.33
+        ],
+        "ttft_s": [
+          0.4344,
+          0.4304,
+          0.4312
+        ],
+        "prefill_tok_s": [
+          18898.1,
+          19073.7,
+          19039.6
+        ]
+      }
+    },
+    {
+      "ctx": 8192,
+      "workload": "structured",
+      "concurrency": 4,
+      "median_prompt_tokens": 8209,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.208,
+      "median_stream_tok_s": 242.5,
+      "median_agg_tok_s": 473.85,
+      "median_agg_decode_tok_s": 541.78,
+      "median_ttft_s": 1.716,
+      "median_prefill_tok_s": 4784.4,
+      "valid": true,
+      "ceiling_pct": null,
+      "reps": {
+        "agg_tok_s": [
+          471.9,
+          473.85,
+          474.53
+        ],
+        "agg_decode_tok_s": [
+          539.83,
+          541.78,
+          543.02
+        ],
+        "stream_tok_s": [
+          242.5,
+          240.57,
+          243.01
+        ],
+        "ttft_s": [
+          1.7163,
+          1.7158,
+          1.7139
+        ],
+        "prefill_tok_s": [
+          4782.9,
+          4784.4,
+          4789.6
+        ]
+      }
+    },
+    {
+      "ctx": 8192,
+      "workload": "structured",
+      "concurrency": 8,
+      "median_prompt_tokens": 8209,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.208,
+      "median_stream_tok_s": 153.04,
+      "median_agg_tok_s": 530.86,
+      "median_agg_decode_tok_s": 570.16,
+      "median_ttft_s": 3.417,
+      "median_prefill_tok_s": 2402.6,
+      "valid": true,
+      "ceiling_pct": null,
+      "reps": {
+        "agg_tok_s": [
+          525.3,
+          530.86,
+          532.59
+        ],
+        "agg_decode_tok_s": [
+          564.04,
+          570.16,
+          571.86
+        ],
+        "stream_tok_s": [
+          149.41,
+          153.04,
+          153.62
+        ],
+        "ttft_s": [
+          3.4167,
+          3.4168,
+          3.4073
+        ],
+        "prefill_tok_s": [
+          2402.6,
+          2402.5,
+          2409.2
+        ]
+      }
+    }
+  ]
+}

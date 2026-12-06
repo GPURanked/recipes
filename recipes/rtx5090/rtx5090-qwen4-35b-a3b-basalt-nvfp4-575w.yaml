@@ -1,0 +1,120 @@
+schemaVersion: "1.0"
+id: rtx5090-qwen4-35b-a3b-basalt-nvfp4-575w
+slug: rtx5090-qwen4-35b-a3b-basalt-nvfp4-575w
+title: "Qwen4-35B-A3B NVFP4 · Basalt sm_120 Champion (575W Stock)"
+shortName: "Basalt NVFP4 + sm_120 Opt (575W)"
+verifiedDate: "2026-12-04"
+verificationLevel: lab_verified
+runnerNode: nfra-a1
+mode: bare_metal
+
+gpuClass: "RTX 5090 32GB"
+gpuPriceKey: "RTX 5090"
+gpuSpec: "1× NVIDIA RTX 5090 · 32,607 MiB GDDR7 · 1,792 GB/s · sm_120"
+gpuBandwidthGbS: 1792
+powerBadge: "575W STOCK"
+powerLimitW: 575
+clocks: "Stock (0 MHz OC)"
+driver: "580.178.04"
+cuda: "13.0.88 (isolated)"
+
+modelFamily: "Qwen4-35B-A3B"
+modelSlug: "qwen4-35b-a3b"
+modelRepo: "jesdga/Qwen4-35B-A3B-Basalt"
+modelFile: "Qwen4-35B-A3B-NVFP4.basalt"
+weightSha256: "1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625"
+quant: "NVFP4"
+kvCache: "int8"
+maxContext: "131K"
+
+engine: "Basalt"
+engineVersion: "4e74c440 + 5-file sm_120 patch"
+speculative: "DFlash2 (S=8 solo, T=8 batched)"
+specAcceptedDl: 2.26
+
+author: "blackwell-builder-lab"
+authorGithub: "blackwell-builder-lab"
+authorNote: "Built on MIT jesdga95/basalt + Maxrio9/basalt 4e74c440"
+
+qualityTier: L0_BIT_EXACT
+qualityLabel: "L0 BIT-EXACT"
+qualitySummary: "4,352 / 4,352 (100.0%) bit-exact greedy token parity across c=1, zero_slot, 32K, c=4, and c=8 vs untouched 4e74c440 --spec 0 oracle."
+
+metrics:
+  c1DecodeTokS: 512.85
+  c1E2eTokS: 337.5
+  c4AggDecodeTokS: 974.6
+  c8AggDecodeTokS: 1258.5
+  c8AggE2eTokS: 558.9
+  ttft8kMs: 404
+  prefill8kTokS: 20339
+  prefill32kTokS: 21417
+  prefill128kTokS: 19695
+  peakVramMib: 23913
+  meanPowerW: 520.9
+  peakPowerW: 580.1
+  tokSPerWattC8: 2.42
+  tokSPerWattC1: 0.98
+
+launchCommand: |
+  sudo -n prlimit --pid=$$ --memlock=unlimited 2>/dev/null || true
+  exec env PYTHONPATH="$BASALT_SRC" python3 -m serve.server \
+    --alias blackwell-5090-qwen4-nvfp4 \
+    --host 127.0.0.1 --port 24982 --gpu 0 --answer-room 0 \
+    --engine-bin ./basalt-opt/bin/basalt \
+    --model ./models/Qwen4-35B-A3B-NVFP4.basalt \
+    --max-context 16384 --expert-profile ./models/qwen4exp-40x256.prof \
+    --expert-cache 10240 --resident-experts --ple-io ram --kv int8 \
+    --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 \
+    --pool-workers 4 --prefill-cpu-share 0 \
+    --ram-reserve-mib 4096 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 \
+    --max-running 8 --spec 8 --prompt-cache 0 \
+    --dflash2 ./models/RadixArk--Qwen4-35B-A3B-Dflash2 \
+    --exp "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1,df2_c4_cap=8,df2_busy_slots=8,batch_vhead_screen=1,q80p_center_seed=1,pf_own_buf=2,fp4_head_evict=1,df2_reorder_sel=1,df2_graph_upload=1"
+
+keyFlags:
+  "--ple-io": "ram (RLIMIT_MEMLOCK=unlimited)"
+  "--kv": "int8"
+  "--spec / drafter": "8 / RadixArk DFlash2"
+  "q80p_center_seed": "1 (-31% c=1 LM-head, 2.25x c=8 LM-head)"
+  "batch_vhead_screen": "1 (540 MB -> 270 MB HBM reads)"
+  "pf_own_buf": "2 (zero expert eviction on single-GPU prefill)"
+  "fp4_head_evict": "1 (L2 evict_first on 140 MB DFlash2 head)"
+
+engineeringNotes:
+  - "Cold bracketed ABBA (A1 -> B1 -> B2 -> A2) beats untouched 4e74c440 across every concurrency and context regime: +8.37% c=1, +17.56% c=8 decode, +13.59% 8K prefill, +9.80% 32K prefill."
+  - "q80p_center_seed=1 + batch_vhead_screen=1 cuts c=8 LM-head kernel time 2.25x (408.4 us -> 181.6 us) with 3 fewer registers (102 vs 105) and 0 stack spills."
+  - "pf_own_buf=2 uses idle VRAM on single-GPU 5090 instead of evicting 6,883 resident experts over PCIe during prefill, driving +10% to +17% E2E serving throughput."
+  - "Live 42s 8-agent soak verified 46,365 tokens across 72 tasks (1,219 med / 1,263 peak tok/s, 22,645 MiB VRAM, 521 W median, 73 C max)."
+
+failedAblations:
+  - change: "mid_max_t=8 (persistent mid_chain GDN on 170 SMs)"
+    impact: "-1.25% c=1 (495.7 -> 489.5 tok/s)"
+    reason: "Confirmed upstream sms < 160 threshold is right on 170-SM RTX 5090."
+  - change: "commit_blocks=170"
+    impact: "commit host latency 0.042 -> 0.077 ms"
+    reason: "Contended with concurrent df2_stream_ during async commit; kept kCommitBlocks=32."
+  - change: "a3b_gu_stream_min=1, a3b_down_stream_min=1"
+    impact: "-4.7% c=1 regression"
+    reason: "Persistent CT=1 TMA+MMA stream lost to native_gu_multi_kernel + down_stream_min=65."
+  - change: "df2_c4_cap=12"
+    impact: "-9.1% c=4 regression (1,012 -> 920 tok/s)"
+    reason: "T > 8 exits q80p_vhead fast path; kept df2_c4_cap=8."
+
+abbaSummary:
+  baselineLabel: "Untouched 4e74c440 (q80p_2048=1, direct)"
+  deltaC1Pct: 8.37
+  deltaC4Pct: 11.88
+  deltaC8Pct: 17.56
+  delta8kPfPct: 13.59
+  legs:
+    - { leg: "A1_base", powerLimitW: 575, peakPowerW: 537.1, peakVramMib: 21921, c1Decode: 474.9, c1E2e: 307.31, prefill8k: 17910, c4Decode: 876.9, c8Decode: 1067.8, c8E2e: 476.87 }
+    - { leg: "B1_opt", powerLimitW: 575, peakPowerW: 579.4, peakVramMib: 23913, c1Decode: 515.91, c1E2e: 339.0, prefill8k: 20337, c4Decode: 975.7, c8Decode: 1259.1, c8E2e: 559.13 }
+    - { leg: "B2_opt", powerLimitW: 575, peakPowerW: 580.1, peakVramMib: 23895, c1Decode: 509.79, c1E2e: 336.01, prefill8k: 20341, c4Decode: 973.5, c8Decode: 1258.0, c8E2e: 558.57 }
+    - { leg: "A2_base", powerLimitW: 575, peakPowerW: 537.3, peakVramMib: 21921, c1Decode: 471.62, c1E2e: 305.9, prefill8k: 17899, c4Decode: 865.3, c8Decode: 1073.3, c8E2e: 477.92 }
+
+receipts:
+  - { label: "abba575_B1_opt_receipt.json", href: "/receipts/02-basalt-nvfp4-qwen4-5090/abba575_B1_opt_receipt.json", kind: "json" }
+  - { label: "abba575_B2_opt_receipt.json", href: "/receipts/02-basalt-nvfp4-qwen4-5090/abba575_B2_opt_receipt.json", kind: "json" }
+  - { label: "pf575_B1_opt_receipt.json (32K/131K)", href: "/receipts/02-basalt-nvfp4-qwen4-5090/pf575_B1_opt_receipt.json", kind: "json" }
+  - { label: "tier1_parity_summary.json (4352/4352)", href: "/receipts/02-basalt-nvfp4-qwen4-5090/tier1_parity_summary.json", kind: "json" }

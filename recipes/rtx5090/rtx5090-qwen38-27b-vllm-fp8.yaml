@@ -1,0 +1,78 @@
+schemaVersion: "1.0"
+id: rtx5090-qwen38-27b-vllm-fp8
+slug: rtx5090-qwen38-27b-vllm-fp8
+title: "Qwen3.8-27B FP8 (Dense) · vLLM Production xgrammar Baseline"
+shortName: "vLLM FP8 Dense Baseline (xgrammar)"
+verifiedDate: "2026-12-02"
+verificationLevel: lab_verified
+runnerNode: nfra-a1
+mode: bare_metal
+
+gpuClass: "RTX 5090 32GB"
+gpuPriceKey: "RTX 5090"
+gpuSpec: "1× NVIDIA RTX 5090 · 32,607 MiB GDDR7 · sm_120"
+gpuBandwidthGbS: 1792
+powerBadge: "575W STOCK"
+powerLimitW: 575
+clocks: "Stock (0 MHz OC)"
+driver: "580.178.04"
+cuda: "12.8.93"
+
+modelFamily: "Qwen3.8-27B (Dense)"
+modelSlug: "qwen38-27b-dense"
+modelRepo: "Qwen/Qwen3.8-27B-FP8"
+modelFile: "Safetensors FP8"
+quant: "FP8"
+kvCache: "bf16 (16K cap)"
+maxContext: "16K"
+
+engine: "vLLM"
+engineVersion: "vLLM OpenAI Server (xgrammar)"
+speculative: "None (Dense)"
+
+author: "blackwell-builder-lab"
+authorGithub: "blackwell-builder-lab"
+authorNote: "Token-level grammar-constrained production baseline on RTX 5090"
+
+qualityTier: L1_PROD
+qualityLabel: "L1 · 25/25 xgrammar"
+qualitySummary: "25/25 (100%) strict JSON extraction with deterministic token-level xgrammar masking (zero schema violation tail risk)."
+
+metrics:
+  c1DecodeTokS: 42.95
+  c1ProseTokS: 42.95
+  c1CodeTokS: 42.84
+  c4AggDecodeTokS: 159.68
+  c8AggDecodeTokS: 322.25
+  ttft8kMs: 1130
+  prefill8kTokS: 6986.1
+  prefill32kTokS: null
+  prefill128kTokS: null
+  peakVramMib: 31311
+  meanPowerW: 518.0
+  peakPowerW: 518.0
+  tokSPerWattC8: 0.62
+  tokSPerWattC1: 0.08
+
+launchCommand: |
+  vllm serve Qwen/Qwen3.8-27B-FP8 \
+    --served-model-name qwen3.8:27b \
+    --max-model-len 16384 --max-num-seqs 8 \
+    --max-num-batched-tokens 2048 \
+    --gpu-memory-utilization 0.95 \
+    --language-model-only --no-enable-prefix-caching \
+    --mamba-cache-dtype bfloat16 \
+    --disable-extensible-kv-cache --enforce-eager
+
+keyFlags:
+  "Structured Output": "Token-level xgrammar mask (0% tail failure)"
+  "--max-model-len": "16384 (32K/128K OOM on 32 GB dense FP8)"
+  "--gpu-memory-utilization": "0.95 (31,311 MiB peak)"
+
+engineeringNotes:
+  - "Dense 27B FP8 hits the 1,792 GB/s GDDR7 memory bandwidth ceiling at 42.95 tok/s c=1, scaling cleanly to 322.25 tok/s aggregate at c=8."
+  - "Serves as the honest production comparison anchor: Basalt NVFP4 MoE delivers 3.90x higher c=8 aggregate throughput and 3.90x lower $/1M output tokens on the exact same card."
+
+receipts:
+  - { label: "vllm_c1_prefill.json", href: "/receipts/01-strata-qwen4-5090/vllm_c1_prefill.json", kind: "json" }
+  - { label: "vllm_extraction_25.json", href: "/receipts/01-strata-qwen4-5090/vllm_extraction_25.json", kind: "json" }

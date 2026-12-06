@@ -1,0 +1,82 @@
+schemaVersion: "1.0"
+id: rtx5090-qwen4-35b-a3b-basalt-baseline-575w
+slug: rtx5090-qwen4-35b-a3b-basalt-baseline-575w
+title: "Qwen4-35B-A3B NVFP4 · Basalt Upstream 4e74c440 Baseline"
+shortName: "Basalt NVFP4 Upstream 4e74c440"
+verifiedDate: "2026-12-01"
+verificationLevel: lab_verified
+runnerNode: nfra-a1
+mode: bare_metal
+
+gpuClass: "RTX 5090 32GB"
+gpuPriceKey: "RTX 5090"
+gpuSpec: "1× NVIDIA RTX 5090 · 32,607 MiB GDDR7 · sm_120"
+gpuBandwidthGbS: 1792
+powerBadge: "575W STOCK"
+powerLimitW: 575
+clocks: "Stock (0 MHz OC)"
+driver: "580.178.04"
+cuda: "13.0.88 (isolated)"
+
+modelFamily: "Qwen4-35B-A3B"
+modelSlug: "qwen4-35b-a3b"
+modelRepo: "jesdga/Qwen4-35B-A3B-Basalt"
+modelFile: "Qwen4-35B-A3B-NVFP4.basalt"
+weightSha256: "1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625"
+quant: "NVFP4"
+kvCache: "int8"
+maxContext: "131K"
+
+engine: "Basalt"
+engineVersion: "Maxrio9/basalt 4e74c440 (Wave-8 flags)"
+speculative: "DFlash2 (S=8)"
+specAcceptedDl: 2.26
+
+author: "Maxrio9"
+authorGithub: "Maxrio9"
+authorNote: "Untouched upstream RC1 reference oracle on calibrated prompts (Lasse @lasse_ai & Niklas Lenz @niklaslenz_ai)"
+
+qualityTier: L0_BIT_EXACT
+qualityLabel: "L0 ORACLE"
+qualitySummary: "Untouched upstream reference baseline used as bit-exact parity oracle for Benchmark #2 ABBA."
+
+metrics:
+  c1DecodeTokS: 473.26
+  c1E2eTokS: 306.61
+  c4AggDecodeTokS: 871.1
+  c8AggDecodeTokS: 1070.6
+  c8AggE2eTokS: 477.4
+  ttft8kMs: 460
+  prefill8kTokS: 17905
+  prefill32kTokS: 19517
+  prefill128kTokS: 19011
+  peakVramMib: 21921
+  meanPowerW: 492.0
+  peakPowerW: 537.3
+  tokSPerWattC8: 2.18
+  tokSPerWattC1: 0.96
+
+launchCommand: |
+  exec env PYTHONPATH="$BASALT_SRC" python3 -m serve.server \
+    --host 127.0.0.1 --port 24982 --gpu 0 \
+    --engine-bin ./basalt/bin/basalt \
+    --model ./models/Qwen4-35B-A3B-NVFP4.basalt \
+    --max-context 16384 --expert-cache 10240 --resident-experts \
+    --kv int8 --max-running 8 --spec 8 --prompt-cache 0 \
+    --dflash2 ./models/RadixArk--Qwen4-35B-A3B-Dflash2 \
+    --exp "q80p_2048=1"
+
+keyFlags:
+  "--kv": "int8"
+  "--spec / drafter": "8 / RadixArk DFlash2"
+  "q80p_2048": "1 (upstream Wave-8 fastest baseline)"
+  "pf_own_buf": "0 (evicts experts on single-GPU prefill)"
+
+engineeringNotes:
+  - "Clean upstream Maxrio9/basalt 4e74c440 Wave-8 baseline measured under identical cold ABBA conditions on nfra-a1."
+  - "Uses 1,983 MiB less VRAM than pf_own_buf=2 during 8K runs (21,921 MiB vs 23,904 MiB), at the cost of evicting resident experts during prefill."
+
+receipts:
+  - { label: "abba575_A1_base_receipt.json", href: "/receipts/02-basalt-nvfp4-qwen4-5090/abba575_A1_base_receipt.json", kind: "json" }
+  - { label: "abba575_A2_base_receipt.json", href: "/receipts/02-basalt-nvfp4-qwen4-5090/abba575_A2_base_receipt.json", kind: "json" }
+  - { label: "pf575_A1_base_receipt.json (32K/131K)", href: "/receipts/02-basalt-nvfp4-qwen4-5090/pf575_A1_base_receipt.json", kind: "json" }

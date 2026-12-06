@@ -1,0 +1,40 @@
+name: validate-pr
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-pr:
+    name: validate-pr
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install validator dependencies
+        run: npm ci
+      - name: Run negative security regression tests (RCE/pickle/env-injection)
+        run: npm run test:security
+      - name: Validate all recipe YAMLs and staged receipts
+        run: |
+          npm run validate
+          node scripts/validate-recipes.mjs --markdown >> "$GITHUB_STEP_SUMMARY"
+      - name: Run gpuranked-bench Python harness test suite
+        run: |
+          python -m pip install --upgrade pip pytest
+          pytest harness/tests -q

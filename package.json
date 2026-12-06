@@ -1,0 +1,14 @@
+{
+  "name": "gpuranked-recipes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hardware-verified open-model inference recipes, raw telemetry receipts, and gpuranked-bench CLI for GPURanked.com",
+  "scripts": {
+    "validate": "node scripts/validate-recipes.mjs",
+    "test:security": "node scripts/test-security-gate.mjs"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}
