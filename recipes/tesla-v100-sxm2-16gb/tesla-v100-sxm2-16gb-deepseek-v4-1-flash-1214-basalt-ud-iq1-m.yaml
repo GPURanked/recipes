@@ -24,7 +24,7 @@ modelFile: "DeepSeek-V4.1-Flash-1214-UD-IQ1_M.basalt"
 quant: "Unsloth UD-IQ1_M"
 engine: "Basalt/Lapilli"
 author: "penink-WH"
-launchCommand: "/usr/bin/numactl --interleave=0,8 --cpunodebind=0,8 /home/basalt-env/env/bin/python -m serve.server --model /home/dsv41-1214/DeepSeek-V4.1-Flash-1214-UD-IQ1_M.basalt --alias deepseek-v4.1-flash-1214-abl --host 0.0.0.0 --port 47832 --engine-bin /home/lapilli-src/bin/basalt --vision-exe /home/lapilli-src/bin/basalt-vision --gpu 0,1,2,3,4,5 --gpu-mode peer --max-context 262144 --vision dynamic --reasoning-effort high --reasoning-budget-tokens 8192 --temperature 0.5 --no-update-check"
+launchCommand: "/usr/bin/numactl --interleave=0,8 --cpunodebind=0,8 /home/basalt-env/env/bin/python -m serve.server --model /home/dsv41-1214/DeepSeek-V4.1-Flash-1214-UD-IQ1_M.basalt --alias deepseek-v4.1-flash-1214-abl --host 0.0.0.0 --port 47832 --engine-bin /home/lapilli-src/bin/basalt --vision-exe /home/lapilli-src/bin/basalt-vision --gpu 0,1,2,3,4,5 --gpu-mode peer --max-context 262144 --vision dynamic --reasoning-effort low --reasoning-budget-tokens 8192 --temperature 0.5 --no-update-check"
 authorGithub: "penink-WH"
 engineVersion: "Lapilli v0.17.0-v100.1 (1c40dc3) + ppc64le/POWER9 port"
 kvCache: "fp8+fp4"
@@ -35,21 +35,21 @@ qualityTier: "L1_PROD"
 qualityLabel: "L1_PROD \u00b7 20/20"
 qualitySummary: "20 of 20 public gate cases passed."
 metrics:
-  c1DecodeTokS: 48.24853030030221
-  c1E2eTokS: 37.15256674754376
-  c4AggDecodeTokS: 28.71323097950982
-  c4AggE2eTokS: 27.610014623160534
-  c8AggDecodeTokS: 30.449018081788026
-  c8AggE2eTokS: 29.84228636107815
-  ttft8kMs: 9519.653548981296
-  prefill8kTokS: 851.6066218468145
-  prefill32kTokS: 1076.4042980828285
+  c1DecodeTokS: 52.91677634361449
+  c1E2eTokS: 39.74052227158095
+  c4AggDecodeTokS: 29.888755680279793
+  c4AggE2eTokS: 28.77203350540231
+  c8AggDecodeTokS: 31.057143816537696
+  c8AggE2eTokS: 30.58406026102741
+  ttft8kMs: 9348.073764995206
+  prefill8kTokS: 867.2374869737838
+  prefill32kTokS: 1093.078089363936
   prefill128kTokS: null
-  peakVramMib: 86342.0
-  meanPowerW: 549.552038869258
-  peakPowerW: 757.65
-  tokSPerWattC8: 0.05540186665608664
-  tokSPerWattC1: 0.0899005489230183
+  peakVramMib: 86058.0
+  meanPowerW: 550.6473001158749
+  peakPowerW: 743.19
+  tokSPerWattC8: 0.056420812916928305
+  tokSPerWattC1: 0.09839165534300982
 keyFlags: {}
 engineeringNotes: []
 receipts: [{"label": "receipt.json", "href": "/receipts/tesla-v100-sxm2-16gb-deepseek-v4-1-flash-1214-basalt-ud-iq1-m/receipt.json", "kind": "json"}]
